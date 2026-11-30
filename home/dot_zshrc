@@ -30,7 +30,7 @@ CATPPUCCIN_FLAVOR="mocha"
 plugins=(aws)
 
 # Custom $PATH with extra locations.
-export PATH=/opt/homebrew/bin:/usr/local/bin:/usr/local/sbin:$HOME/bin:/usr/local/share:$HOME/.krew/bin:$HOME/.local/bin:$PATH
+export PATH=/opt/homebrew/bin:/usr/local/bin:/usr/local/sbin:/usr/local/share:$HOME/.local/bin:$PATH
 
 # Bash-style time output.
 #export TIMEFMT=$'\nreal\t%*E\nuser\t%*U\nsys\t%*S'

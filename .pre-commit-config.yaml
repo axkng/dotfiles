@@ -3,3 +3,11 @@ repos:
     rev: v8.28.0
     hooks:
       - id: gitleaks
+  - repo: local
+    hooks:
+      - id: agents-sync-tests
+        name: agents-sync tests
+        entry: tests/agents-sync.test.sh
+        language: system
+        pass_filenames: false
+        files: ^(bin/agents-sync|tests/agents-sync\.test\.sh)$

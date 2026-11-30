@@ -1,6 +1,6 @@
 [user]
   email = git@axk.io
-  name = Furragen
+  name = axkng
 [core]
   excludesfile = ~/.gitignore
 [color]

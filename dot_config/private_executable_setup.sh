@@ -23,22 +23,16 @@ brew update
 
 echo "add needed taps"
 brew tap hashicorp/tap
-brew tap supabase/tap
-brew tap facebook/fb
-brew tap mobile-dev-inc/tap
 brew tap cameroncooke/axe
 
 echo "install software with Homebrew"
 packages=(
   ssh-copy-id
   wget
-  Kubernetes-cli
   curl
   telnet
   awscli
   tmux
-  krew
-  helm
   pwgen
   watch
   gnu-sed
@@ -68,16 +62,13 @@ packages=(
   gitleaks
   uv
   cloudflare-wrangler
-  supabase/tap/supabase
   oven-sh/bun/bun
   pnpm
-  idb-companion
   pyright
   ruff
-  mobile-dev-inc/tap/maestro
-  android-platform-tools
   asc
   axe
+  anomalyco/tap/opencode-v2
 )
 brew install ${packages[@]}
 
@@ -87,7 +78,6 @@ casks=(
   ghostty
   raycast
   keepassxc
-  claude
   chatgpt
   firefox
   google-chrome
@@ -96,32 +86,17 @@ casks=(
   thunderbird
   via
   libreoffice
-  balena-etcher
-  temurin
   obsidian
+  codex
+  t3-code
+  claude
+  claude-code
+  antigravity
 )
 brew install --cask ${casks[@]}
 
 echo "cleanup brew"
 brew cleanup
-
-echo "install cdk"
-/opt/homebrew/bin/npm install -g aws-cdk
-
-echo "install claude-code"
-curl -fsSL https://claude.ai/install.sh | bash
-
-echo "install happy"
-/opt/homebrew/bin/npm install -g happy-coder@latest
-
-echo "install higgsfield cli"
-/opt/homebrew/bin/npm install -g @higgsfield/cli
-
-#echo "install clawdbot"
-#/opt/homebrew/bin/npm install -g clawdbot@latest
-
-echo "install qlty"
-curl https://qlty.sh | bash
 
 echo "Check if oh-my-zsh is present, install if it's missing"
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
@@ -133,7 +108,3 @@ fi
 
 echo "apply dotfiles"
 chezmoi init git@github.com:axkng/dotfiles.git
-
-#TODO
-# add install for code rabbit when they are proven
-# add superpowers by obra and possibly speckit?

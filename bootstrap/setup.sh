@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Sets up a new Mac: Homebrew, this repo, the software in the Brewfile and the
-# dotfiles. Run it with:
-#   curl -fsSL https://raw.githubusercontent.com/axkng/dotfiles/main/bootstrap/setup.sh | bash
+# dotfiles. Run it with the command below, not with curl | bash, so the
+# Homebrew installer can ask for the sudo password:
+#   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/axkng/dotfiles/main/bootstrap/setup.sh)"
 set -euo pipefail
 
 repo="$HOME/git/dev/dotfiles"

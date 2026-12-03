@@ -32,7 +32,7 @@ Everything goes through `~/.agents/skills`. Codex and OpenCode read it directly,
 ## New Mac
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/axkng/dotfiles/main/bootstrap/setup.sh | bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/axkng/dotfiles/main/bootstrap/setup.sh)"
 ```
 
 This installs Homebrew, clones this repo to `~/git/dev/dotfiles` over HTTPS, installs the Brewfile and applies the dotfiles. App Store entries need a signed-in App Store. Afterwards, optionally run `bootstrap/osx.sh` for macOS defaults, and switch the remote to SSH once a key is set up.

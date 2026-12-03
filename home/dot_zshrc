@@ -42,7 +42,7 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 # Remind me when this machine and the dotfiles repo have drifted apart.
-if [[ -n "$(chezmoi status 2>/dev/null)$(git -C "$(chezmoi source-path 2>/dev/null)/.." status --porcelain 2>/dev/null)" ]]; then
+if [[ -n "$(chezmoi status --exclude=scripts 2>/dev/null)$(git -C "$(chezmoi source-path 2>/dev/null)/.." status --porcelain 2>/dev/null)" ]]; then
   echo "dotfiles: unsaved changes, run dots"
 fi
 

@@ -105,5 +105,13 @@ test_dump_writes_installed_upstream_skills_by_source() {
 b/repo zeta"
 }
 
+test_dump_refuses_without_lockfile() {
+  setup
+  echo "owner/repo kept" > "$repo/skills.txt"
+  check "dump fails when no upstream skills were ever installed" \
+    bash -c "! '$repo/bin/agents-sync' dump < /dev/null 2> /dev/null"
+  check "skills.txt is left untouched" test "$(cat "$repo/skills.txt")" = "owner/repo kept"
+}
+
 for t in $(declare -F | awk '$3 ~ /^test_/ {print $3}'); do "$t"; done
 exit $((failures > 0))

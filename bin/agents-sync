@@ -53,6 +53,12 @@ install_upstream_skills() {
 }
 
 dump() {
+  # Without a lockfile, nothing was installed yet (or the installs failed), and
+  # writing skills.txt would wipe the list.
+  if [[ ! -f "$lock" ]]; then
+    echo "agents-sync: $lock not found; run agents-sync first" >&2
+    exit 1
+  fi
   {
     echo "# Upstream skills as <source> <skill>... Regenerate with: agents-sync dump"
     installed_skills | while read -r skill; do

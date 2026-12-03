@@ -35,7 +35,7 @@ Everything goes through `~/.agents/skills`. Codex and OpenCode read it directly,
 curl -fsSL https://raw.githubusercontent.com/axkng/dotfiles/main/bootstrap/setup.sh | bash
 ```
 
-This installs Homebrew, clones this repo to `~/git/dev/dotfiles` over HTTPS, installs the Brewfile and applies the dotfiles. App Store entries need a signed-in App Store. Afterwards, optionally run `bootstrap/osx.sh` for macOS defaults, and switch the remote to SSH once a key is set up.
+This installs Homebrew, clones this repo to `~/git/dev/dotfiles` over HTTPS, installs Rust with the official rustup installer (the Brewfile's cargo entries need it), installs the Brewfile and applies the dotfiles. App Store entries need a signed-in App Store. Afterwards, optionally run `bootstrap/osx.sh` for macOS defaults, and switch the remote to SSH once a key is set up.
 
 ## Checks
 

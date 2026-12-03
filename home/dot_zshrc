@@ -14,10 +14,6 @@ alias grep="rg"
 alias gi="git init && cp ~/.config/.pre-commit-config.yaml . && pre-commit install && git add -A && git commit -m 'intial commit'"
 alias ca="chezmoi add"
 
-# Set zsh theme
-ZSH_THEME="catppuccin"
-CATPPUCCIN_FLAVOR="mocha"
-
 # Colors.
 #unset LSCOLORS
 #export CLICOLOR=1
@@ -25,9 +21,6 @@ CATPPUCCIN_FLAVOR="mocha"
 
 # Nicer prompt.
 #export PS1=$'\n'"%F{green} %*%F %F{green}%3~ %F{white}"$'\n'"$ "
-
-# Enable plugins.
-plugins=(aws)
 
 # Custom $PATH with extra locations.
 export PATH=/opt/homebrew/bin:/usr/local/bin:/usr/local/sbin:/usr/local/share:$HOME/.local/bin:$PATH

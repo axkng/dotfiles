@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Saves the state of this machine into the dotfiles repo and commits it: edited
+# dotfiles, installed Homebrew software and installed upstream skills.
+set -euo pipefail
+
+repo="$(cd "$(dirname "$(realpath "$0")")/.." && pwd)"
+
+chezmoi re-add
+brew bundle dump --file="$repo/Brewfile" --force
+"$repo/bin/agents-sync" dump
+
+# re-add only copies back edited files. Anything else, such as a link a tool
+# replaced with a regular file, needs a decision. Pending scripts are left out:
+# agents-sync shows as pending after every skills.txt change until the next apply.
+if [[ -n "$(chezmoi status --exclude=scripts)" ]]; then
+  echo "dots: chezmoi still reports differences, check them with chezmoi diff:" >&2
+  chezmoi status --exclude=scripts >&2
+fi
+
+git -C "$repo" add -A
+if git -C "$repo" diff --cached --quiet; then
+  echo "dots: nothing to save"
+  exit 0
+fi
+git -C "$repo" diff --cached --stat
+git -C "$repo" commit -m "Save machine state $(date +%F)"

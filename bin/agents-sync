@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# Keeps ~/.agents/skills, the skills folder every coding agent reads, in sync
+# with this repo: links own skills from skills/ and installs the upstream
+# skills listed in skills.txt.
+#
+#   agents-sync        link own skills, install missing upstream skills
+#   agents-sync dump   rewrite skills.txt from the installed upstream skills
+set -euo pipefail
+
+repo="$(cd "$(dirname "$(realpath "$0")")/.." && pwd)"
+hub="$HOME/.agents/skills"
+lock="$HOME/.agents/.skill-lock.json"
+manifest="$repo/skills.txt"
+
+link_own_skills() {
+  mkdir -p "$hub"
+  for dir in "$repo"/skills/*/; do
+    [[ -d "$dir" ]] || continue
+    local name dest
+    name="$(basename "$dir")"
+    dest="$hub/$name"
+    if [[ -e "$dest" && ! -L "$dest" ]]; then
+      echo "agents-sync: $dest exists and is not a link; remove it first" >&2
+      exit 1
+    fi
+    ln -sfn "$repo/skills/$name" "$dest"
+  done
+  for link in "$hub"/*; do
+    if [[ -L "$link" && ! -e "$link" ]]; then rm "$link"; fi
+  done
+}
+
+installed_skills() {
+  [[ -f "$lock" ]] || return 0
+  jq -r '.skills | keys[]' "$lock" | while read -r skill; do
+    if [[ -d "$hub/$skill" ]]; then echo "$skill"; fi
+  done
+}
+
+install_upstream_skills() {
+  local installed
+  installed="$(installed_skills)"
+  while read -r source skills; do
+    [[ -n "$source" && "$source" != \#* ]] || continue
+    local missing=()
+    for skill in $skills; do
+      grep -qx "$skill" <<< "$installed" || missing+=("$skill")
+    done
+    if ((${#missing[@]})); then
+      npx -y skills add "$source" -g -y -a codex -s "${missing[@]}" < /dev/null
+    fi
+  done < "$manifest"
+}
+
+dump() {
+  # Without a lockfile, nothing was installed yet (or the installs failed), and
+  # writing skills.txt would wipe the list.
+  if [[ ! -f "$lock" ]]; then
+    echo "agents-sync: $lock not found; run agents-sync first" >&2
+    exit 1
+  fi
+  {
+    echo "# Upstream skills as <source> <skill>... Regenerate with: agents-sync dump"
+    installed_skills | while read -r skill; do
+      echo "$(jq -r --arg s "$skill" '.skills[$s].source' "$lock") $skill"
+    done | sort | awk '
+      $1 != source { if (line) print line; source = $1; line = $1 }
+      { line = line " " $2 }
+      END { if (line) print line }'
+  } > "$manifest"
+}
+
+case "${1:-}" in
+  "") link_own_skills; install_upstream_skills ;;
+  dump) dump ;;
+  *) echo "usage: agents-sync [dump]" >&2; exit 2 ;;
+esac

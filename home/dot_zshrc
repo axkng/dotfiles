@@ -1,0 +1,48 @@
+#
+# .zshrc
+#
+# @author Alex König
+#
+
+# Aliases
+alias ls="eza"
+alias ll="eza -al"
+alias cat="bat"
+alias du="dust"
+alias find="fd"
+alias grep="rg"
+alias gi="git init && cp ~/.config/.pre-commit-config.yaml . && pre-commit install && git add -A && git commit -m 'intial commit'"
+alias ca="chezmoi add"
+
+# Colors.
+#unset LSCOLORS
+#export CLICOLOR=1
+#export CLICOLOR_FORCE=1
+
+# Nicer prompt.
+#export PS1=$'\n'"%F{green} %*%F %F{green}%3~ %F{white}"$'\n'"$ "
+
+# Custom $PATH with extra locations.
+export PATH=/opt/homebrew/bin:/usr/local/bin:/usr/local/sbin:/usr/local/share:$HOME/.local/bin:$PATH
+
+# Bash-style time output.
+#export TIMEFMT=$'\nreal\t%*E\nuser\t%*U\nsys\t%*S'
+
+# Tell homebrew to not autoupdate every single time I run it (just once a week).
+export HOMEBREW_AUTO_UPDATE_SECS=604800
+
+eval "$(starship init zsh)"
+eval "$(mcfly init zsh)"
+
+# bun completions
+[ -s "/Users/dermock/.bun/_bun" ] && source "/Users/dermock/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# Remind me when this machine and the dotfiles repo have drifted apart.
+if [[ -n "$(chezmoi status --exclude=scripts 2>/dev/null)$(git -C "$(chezmoi source-path 2>/dev/null)/.." status --porcelain 2>/dev/null)" ]]; then
+  echo "dotfiles: unsaved changes, run dots"
+fi
+

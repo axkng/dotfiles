@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Re-run when the upstream list or the set of own skills changes.
+# skills.txt: {{ include (joinPath .chezmoi.workingTree "skills.txt") | sha256sum }}
+# own skills: {{ range glob (joinPath .chezmoi.workingTree "skills/*") }}{{ base . }} {{ end }}
+exec "{{ .chezmoi.workingTree }}/bin/agents-sync"

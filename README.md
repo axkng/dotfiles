@@ -9,7 +9,7 @@ The machine is the source of truth. Change things where they live, then run `dot
 | Path | What it is |
 | --- | --- |
 | `home/` | chezmoi source, deployed to `~` (set by `.chezmoiroot`) |
-| `Brewfile` | Installed Homebrew software, App Store apps and global npm/cargo/uv tools, written by `brew bundle dump` |
+| `Brewfile` | Installed Homebrew software, App Store apps and global npm and uv tools, written by `brew bundle dump` |
 | `ai/AGENTS.md` | Global agent instructions. `~/.agents/AGENTS.md` links here, and every agent's global instruction file links to that |
 | `skills/` | My own skills, linked into `~/.agents/skills` |
 | `skills.txt` | Upstream skills installed with the [skills CLI](https://github.com/vercel-labs/skills), as `<source> <skill>...` |
@@ -35,7 +35,7 @@ Everything goes through `~/.agents/skills`. Codex and OpenCode read it directly,
 curl -fsSL https://raw.githubusercontent.com/axkng/dotfiles/main/bootstrap/setup.sh | bash
 ```
 
-This installs Homebrew, clones this repo to `~/git/dev/dotfiles` over HTTPS, installs Rust with the official rustup installer (the Brewfile's cargo entries need it), installs the Brewfile and applies the dotfiles. App Store entries need a signed-in App Store. Afterwards, optionally run `bootstrap/osx.sh` for macOS defaults, and switch the remote to SSH once a key is set up.
+This installs Homebrew, clones this repo to `~/git/dev/dotfiles` over HTTPS, installs the Brewfile and applies the dotfiles. App Store entries need a signed-in App Store. Afterwards, optionally run `bootstrap/osx.sh` for macOS defaults, and switch the remote to SSH once a key is set up.
 
 ## Checks
 

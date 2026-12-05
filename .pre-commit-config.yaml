@@ -11,3 +11,9 @@ repos:
         language: system
         pass_filenames: false
         files: ^(bin/agents-sync|tests/agents-sync\.test\.sh)$
+      - id: dots-tests
+        name: dots tests
+        entry: tests/dots.test.sh
+        language: system
+        pass_filenames: false
+        files: ^(bin/dots|tests/dots\.test\.sh)$

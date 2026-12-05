@@ -11,16 +11,12 @@ brew "eza"
 brew "fd"
 # GitHub command-line tool
 brew "gh"
-# Dex to Java decompiler
-brew "jadx"
 # Fast, async, resource-friendly link checker
 brew "lychee"
 # Fly through your shell history
 brew "mcfly"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
-# Development kit for the Java programming language
-brew "openjdk@17"
 # Cryptography and SSL/TLS Toolkit
 brew "openssl@3"
 # Framework for managing multi-language pre-commit hooks
@@ -39,8 +35,6 @@ brew "summarize"
 brew "uv"
 # OpenCode V2 - the AI coding agent for the terminal
 brew "anomalyco/tap/opencode-v2", trusted: true
-# Command-line tools for building and debugging Android apps
-cask "android-commandlinetools"
 # Agent orchestration platform
 cask "antigravity"
 # Terminal interface for Antigravity agents

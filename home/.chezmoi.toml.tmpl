@@ -1,1 +1,13 @@
+{{- /* Each Mac installs and saves its own Brewfile.<name> from the repo root. */ -}}
+{{- $choices := list -}}
+{{- range glob (joinPath .chezmoi.workingTree "Brewfile.*") -}}
+{{-   $choices = append $choices (base . | trimPrefix "Brewfile.") -}}
+{{- end -}}
+{{- $brewfile := promptChoiceOnce . "brewfile" "Which Brewfile does this Mac use" $choices -}}
+{{- if not (has $brewfile $choices) -}}
+{{-   fail (printf "Brewfile.%s does not exist; choose one of: %s" $brewfile (join ", " $choices)) -}}
+{{- end -}}
 sourceDir = {{ .chezmoi.workingTree | quote }}
+
+[data]
+  brewfile = {{ $brewfile | quote }}

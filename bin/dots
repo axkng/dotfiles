@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 # Saves the state of this machine into the dotfiles repo and commits it: edited
-# dotfiles, installed Homebrew software and installed upstream skills.
+# dotfiles, this Mac's installed Homebrew software and installed upstream skills.
 set -euo pipefail
 
 repo="$(cd "$(dirname "$(realpath "$0")")/.." && pwd)"
 
+# Each Mac keeps its own Brewfile; chezmoi init records which one.
+if ! brewfile="$repo/Brewfile.$(chezmoi execute-template '{{ .brewfile }}' 2> /dev/null)"; then
+  echo "dots: no Brewfile chosen for this Mac, run: chezmoi init" >&2
+  exit 1
+fi
+
 chezmoi re-add
-brew bundle dump --file="$repo/Brewfile" --force
+brew bundle dump --file="$brewfile" --force
 "$repo/bin/agents-sync" dump
 
 # re-add only copies back edited files. Anything else, such as a link a tool

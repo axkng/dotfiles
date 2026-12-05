@@ -1,7 +1,5 @@
 # Upstream skills as <source> <skill>... Regenerate with: agents-sync dump
-addyosmani/clarity clarity
 blader/humanizer humanizer
 cloudflare/skills workers-best-practices wrangler
 mattpocock/skills ask-matt code-review codebase-design diagnosing-bugs domain-modeling grill-me grill-with-docs grilling handoff implement implement-spec improve-codebase-architecture pr prototype research retro setup-matt-pocock-skills tdd teach to-questionnaire to-spec to-tickets triage wait-what wayfinder wizard writing-for-agents
 mvanhorn/last30days-skill last30days
-obra/superpowers brainstorming

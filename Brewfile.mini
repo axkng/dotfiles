@@ -5,8 +5,6 @@ brew "bat"
 brew "chezmoi"
 # More intuitive version of du in rust
 brew "dust"
-# Functional metaprogramming aware language built on Erlang VM
-brew "elixir"
 # Modern, maintained replacement for ls
 brew "eza"
 # Simple, fast and user-friendly alternative to find
@@ -37,14 +35,16 @@ brew "signal-cli"
 brew "starship"
 # Multi-modal AI tool to extract and summarize content
 brew "summarize"
-# Terminal multiplexer
-brew "tmux"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
 # OpenCode V2 - the AI coding agent for the terminal
 brew "anomalyco/tap/opencode-v2", trusted: true
 # Command-line tools for building and debugging Android apps
 cask "android-commandlinetools"
+# Agent orchestration platform
+cask "antigravity"
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
 # 3D creation suite
 cask "blender"
 # OpenAI's official ChatGPT desktop app

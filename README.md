@@ -27,7 +27,7 @@ The machine is the source of truth. Change things where they live, then run `dot
 
 ## How agents find skills
 
-Everything goes through `~/.agents/skills`. Codex and OpenCode read it directly, `~/.claude/skills` links to it, and Antigravity reads it through `~/.gemini/config/skills.json`. `agents-sync` links `skills/` into it and installs whatever `skills.txt` lists but is missing. chezmoi re-runs it when either changes. A real `~/.claude/skills` folder from before is moved to `~/.claude/skills.backup-<date>` instead of being deleted.
+Everything goes through `~/.agents/skills`. Codex and OpenCode read it directly, `~/.claude/skills` links to it, and Antigravity reads it through `~/.gemini/config/skills.json`. `agents-sync` links `skills/` into it and installs whatever `skills.txt` lists but is missing. chezmoi re-runs it when either changes. A full `chezmoi apply` moves a real `~/.claude/skills` folder from before to `~/.claude/skills.backup-<date>`. Applying only selected paths skips that step, and chezmoi then deletes the folder without asking.
 
 ## New Mac
 
@@ -35,7 +35,7 @@ Everything goes through `~/.agents/skills`. Codex and OpenCode read it directly,
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/axkng/dotfiles/main/bootstrap/setup.sh)"
 ```
 
-This installs Homebrew and clones this repo to `~/git/dev/dotfiles` over HTTPS. It then asks which Brewfile the Mac uses, installs it and applies the dotfiles. chezmoi remembers the choice, and `dots` saves into that file. For a new kind of Mac, add an empty `Brewfile.<name>` first; its first `dots` fills it. App Store entries need a signed-in App Store. Afterwards, optionally run `bootstrap/osx.sh` for macOS defaults, and switch the remote to SSH once a key is set up.
+This installs Homebrew and clones this repo to `~/git/dev/dotfiles` over HTTPS. It then asks which Brewfile the Mac uses, installs it and applies the dotfiles. chezmoi remembers the choice, and `dots` saves into that file. For a new kind of Mac, commit an empty `Brewfile.<name>` to `main` first; its first `dots` fills it. To switch a Mac to another Brewfile, run `chezmoi init --prompt`. App Store entries need a signed-in App Store. Afterwards, optionally run `bootstrap/osx.sh` for macOS defaults, and switch the remote to SSH once a key is set up.
 
 ## Checks
 

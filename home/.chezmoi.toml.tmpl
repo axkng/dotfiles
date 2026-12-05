@@ -5,7 +5,7 @@
 {{- end -}}
 {{- $brewfile := promptChoiceOnce . "brewfile" "Which Brewfile does this Mac use" $choices -}}
 {{- if not (has $brewfile $choices) -}}
-{{-   fail (printf "Brewfile.%s does not exist; choose one of: %s" $brewfile (join ", " $choices)) -}}
+{{-   fail (printf "Brewfile.%s does not exist; choose one of %s with: chezmoi init --prompt" $brewfile (join ", " $choices)) -}}
 {{- end -}}
 sourceDir = {{ .chezmoi.workingTree | quote }}
 
